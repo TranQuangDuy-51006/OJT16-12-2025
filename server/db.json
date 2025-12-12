@@ -25,13 +25,17 @@
               "id": 1,
               "seat_number": "A1",
               "is_variable": false,
-              "type": "STANDARD"
+              "type": "STANDARD",
+              "created_at": "2024-01-05",
+              "updated_at ": "12/12/2005"
             },
             {
               "id": 2,
-              "seat_number": "A2",
+              "seat_number": "A1",
               "is_variable": false,
-              "type": "STANDARD"
+              "type": "STANDARD",
+              "created_at": "2024-01-05",
+              "updated_at ": "12/12/2005"
             }
           ],
           "payment": {
@@ -46,12 +50,16 @@
       ]
     }
   ],
-
   "roles": [
-    { "id": 1, "role_name": "admin" },
-    { "id": 2, "role_name": "user" }
+    {
+      "id": 1,
+      "role_name": "admin"
+    },
+    {
+      "id": 2,
+      "role_name": "user"
+    }
   ],
-
   "movies": [
     {
       "id": 1,
@@ -65,31 +73,47 @@
       "release_date": "2019-04-26",
       "created_at": "2024-01-10",
       "updated_at": "2024-01-10",
-      "genres": [
-        { "id": 1, "genre_name": "Hành động" },
-        { "id": 2, "genre_name": "Viễn tưởng" }
-      ],
-      "showtimes": [
-        {
-          "id": 1,
-          "theater_id": 1,
-          "screen_id": 1,
-          "start_time": "2024-01-15T18:30:00",
-          "end_time": "2024-01-15T21:30:00",
-          "created_at": "2024-01-10",
-          "updated_at": "2024-01-10"
-        }
-      ]
+      "genre_name": "Hành động"
     }
   ],
-
-  "genres": [
-    { "id": 1, "genre_name": "Hành động" },
-    { "id": 2, "genre_name": "Viễn tưởng" },
-    { "id": 3, "genre_name": "Kinh dị" },
-    { "id": 4, "genre_name": "Tình cảm" }
+  "showtimes": [
+    {
+      "id": 1,
+      "movie_id": 1,
+      "date": [
+        {
+          "day": "2025-10-2",
+          "hours": ["11:30", "13:00", "15:00"]
+        },
+        {
+          "day": "2025-10-3",
+          "hours": ["8:30", "11:00", "17:00"]
+        }
+      ],
+      "start_time": "2024-01-15T18:30:00",
+      "end_time": "2024-01-15T21:30:00",
+      "created_at": "2024-01-10",
+      "updated_at": "2024-01-10"
+    }
   ],
-
+  "genres": [
+    {
+      "id": 1,
+      "genre_name": "Hành động"
+    },
+    {
+      "id": 2,
+      "genre_name": "Viễn tưởng"
+    },
+    {
+      "id": 3,
+      "genre_name": "Kinh dị"
+    },
+    {
+      "id": 4,
+      "genre_name": "Tình cảm"
+    }
+  ],
   "theaters": [
     {
       "id": 1,
@@ -135,7 +159,6 @@
       ]
     }
   ],
-
   "showtimes": [
     {
       "id": 1,
@@ -148,7 +171,6 @@
       "updated_at": "2024-01-10"
     }
   ],
-
   "bookings": [
     {
       "id": 1,
@@ -159,7 +181,6 @@
       "created_at": "2024-01-12"
     }
   ],
-
   "booking_seat": [
     {
       "id": 1,
@@ -178,7 +199,6 @@
       "updated_at": "2024-01-12"
     }
   ],
-
   "news": [
     {
       "id": 1,
@@ -188,7 +208,6 @@
       "updated_at": "2024-01-05"
     }
   ],
-
   "ticket_prices": [
     {
       "id": 1,
@@ -209,7 +228,6 @@
       "end_time": "23:00"
     }
   ],
-
   "payments": [
     {
       "id": 1,

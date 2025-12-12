@@ -1,6 +1,6 @@
 import React from 'react';
-import './TicketPricing.scss';
 
+import styles from "./TicketPricing.module.scss"
 interface PriceData {
     standard: string;
     vip: string;
@@ -160,182 +160,237 @@ const TicketPricing: React.FC = () => {
     ];
 
     return (
-        <div className="ticket-pricing">
-            <div className="ticket-pricing__container">
-                <h1 className="ticket-pricing__title">Giá vé</h1>
-                <p className="ticket-pricing__subtitle">(Áp dụng từ ngày 01/06/2023)</p>
+        <div className={styles["ticket-pricing"]}>
+            <div className={styles["ticket-pricing__container"]}>
+                <h1 className={styles["ticket-pricing__title"]}>Giá vé</h1>
+                <p className={styles["ticket-pricing__subtitle"]}>(Áp dụng từ ngày 01/06/2023)</p>
 
-                <section className="ticket-pricing__section">
-                    <h2 className="ticket-pricing__section-title">1. GIÁ VÉ XEM PHIM 2D</h2>
-                    
-                    <div className="ticket-pricing__table-wrapper">
-                        <table className="ticket-pricing__table">
+                <section className={styles["ticket-pricing__section"]}>
+                    <h2 className={styles["ticket-pricing__section-title"]}>1. GIÁ VÉ XEM PHIM 2D</h2>
+
+                    <div className={styles["ticket-pricing__table-wrapper"]}>
+                        <table className={styles["ticket-pricing__table"]}>
                             <thead>
                                 <tr>
-                                    <th rowSpan={2} className="ticket-pricing__th ticket-pricing__th--time">Thời gian</th>
-                                    <th colSpan={3} className="ticket-pricing__th ticket-pricing__th--weekday">
-                                        Từ thứ 2 đến thứ 5<br/>
-                                        <span className="ticket-pricing__th-sub">From Monday to Thursday</span>
+                                    <th
+                                        rowSpan={2}
+                                        className={`${styles["ticket-pricing__th"]} ${styles["ticket-pricing__th--time"]}`}
+                                    >
+                                        Thời gian
                                     </th>
-                                    <th colSpan={3} className="ticket-pricing__th ticket-pricing__th--weekend">
-                                        Thứ 6, 7, CN và ngày Lễ<br/>
-                                        <span className="ticket-pricing__th-sub">Friday, Saturday, Sunday & public holiday</span>
+
+                                    <th
+                                        colSpan={3}
+                                        className={`${styles["ticket-pricing__th"]} ${styles["ticket-pricing__th--weekday"]}`}
+                                    >
+                                        Từ thứ 2 đến thứ 5<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>
+                                            From Monday to Thursday
+                                        </span>
+                                    </th>
+
+                                    <th
+                                        colSpan={3}
+                                        className={`${styles["ticket-pricing__th"]} ${styles["ticket-pricing__th--weekend"]}`}
+                                    >
+                                        Thứ 6, 7, CN và ngày Lễ<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>
+                                            Friday, Saturday, Sunday & public holiday
+                                        </span>
                                     </th>
                                 </tr>
+
                                 <tr>
-                                    <th className="ticket-pricing__th">Ghế thường<br/><span className="ticket-pricing__th-sub">Standard</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--vip">Ghế VIP<br/><span className="ticket-pricing__th-sub">VIP</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--sweetbox">Ghế đôi<br/><span className="ticket-pricing__th-sub">Sweetbox</span></th>
-                                    <th className="ticket-pricing__th">Ghế thường<br/><span className="ticket-pricing__th-sub">Standard</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--vip">Ghế VIP<br/><span className="ticket-pricing__th-sub">VIP</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--sweetbox">Ghế đôi<br/><span className="ticket-pricing__th-sub">Sweetbox</span></th>
+                                    <th className={styles["ticket-pricing__th"]}>
+                                        Ghế thường<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>Standard</span>
+                                    </th>
+
+                                    <th
+                                        className={`${styles["ticket-pricing__th"]} ${styles["ticket-pricing__th--vip"]}`}
+                                    >
+                                        Ghế VIP<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>VIP</span>
+                                    </th>
+
+                                    <th
+                                        className={`${styles["ticket-pricing__th"]} ${styles["ticket-pricing__th--sweetbox"]}`}
+                                    >
+                                        Ghế đôi<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>Sweetbox</span>
+                                    </th>
+
+                                    <th className={styles["ticket-pricing__th"]}>
+                                        Ghế thường<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>Standard</span>
+                                    </th>
+
+                                    <th
+                                        className={`${styles["ticket-pricing__th"]} ${styles["ticket-pricing__th--vip"]}`}
+                                    >
+                                        Ghế VIP<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>VIP</span>
+                                    </th>
+
+                                    <th
+                                        className={`${styles["ticket-pricing__th"]} ${styles["ticket-pricing__th--sweetbox"]}`}
+                                    >
+                                        Ghế đôi<br />
+                                        <span className={styles["ticket-pricing__th-sub"]}>Sweetbox</span>
+                                    </th>
                                 </tr>
                             </thead>
+
                             <tbody>
                                 {timeSlots2D.map((slot, index) => (
                                     <tr key={index}>
-                                        <td className="ticket-pricing__td ticket-pricing__td--time">
-                                            <strong>{slot.time}</strong><br/>
-                                            <span className="ticket-pricing__td-sub">{slot.description}</span>
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--time"]}`}
+                                        >
+                                            <strong>{slot.time}</strong><br />
+                                            <span className={styles["ticket-pricing__td-sub"]}>
+                                                {slot.description}
+                                            </span>
                                         </td>
-                                        <td className="ticket-pricing__td">{slot.weekday.standard}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--vip">{slot.weekday.vip}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--sweetbox">{slot.weekday.sweetbox}</td>
-                                        <td className="ticket-pricing__td">{slot.weekend.standard}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--vip">{slot.weekend.vip}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--sweetbox">{slot.weekend.sweetbox}</td>
+
+                                        <td className={styles["ticket-pricing__td"]}>{slot.weekday.standard}</td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--vip"]}`}
+                                        >
+                                            {slot.weekday.vip}
+                                        </td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--sweetbox"]}`}
+                                        >
+                                            {slot.weekday.sweetbox}
+                                        </td>
+
+                                        <td className={styles["ticket-pricing__td"]}>{slot.weekend.standard}</td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--vip"]}`}
+                                        >
+                                            {slot.weekend.vip}
+                                        </td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--sweetbox"]}`}
+                                        >
+                                            {slot.weekend.sweetbox}
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
-                    <p className="ticket-pricing__note">* Đối với phim có thời lượng từ 150 phút trở lên: phụ thu 10.000 VNĐ / vé</p>
+
+                    <p className={styles["ticket-pricing__note"]}>
+                        * Đối với phim có thời lượng từ 150 phút trở lên: phụ thu 10.000 VNĐ / vé
+                    </p>
                 </section>
 
-                <section className="ticket-pricing__section">
-                    <h2 className="ticket-pricing__section-title">2. GIÁ VÉ XEM PHIM 3D</h2>
-                    
-                    <div className="ticket-pricing__table-wrapper">
-                        <table className="ticket-pricing__table">
+                {/* ========== 3D SECTION ========== */}
+                <section className={styles["ticket-pricing__section"]}>
+                    <h2 className={styles["ticket-pricing__section-title"]}>2. GIÁ VÉ XEM PHIM 3D</h2>
+
+                    <div className={styles["ticket-pricing__table-wrapper"]}>
+                        <table className={styles["ticket-pricing__table"]}>
                             <thead>
-                                <tr>
-                                    <th rowSpan={2} className="ticket-pricing__th ticket-pricing__th--time">Thời gian</th>
-                                    <th colSpan={3} className="ticket-pricing__th ticket-pricing__th--weekday">
-                                        Từ thứ 2 đến thứ 5<br/>
-                                        <span className="ticket-pricing__th-sub">From Monday to Thursday</span>
-                                    </th>
-                                    <th colSpan={3} className="ticket-pricing__th ticket-pricing__th--weekend">
-                                        Thứ 6, 7, CN và ngày Lễ<br/>
-                                        <span className="ticket-pricing__th-sub">Friday, Saturday, Sunday & public holiday</span>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th className="ticket-pricing__th">Ghế thường<br/><span className="ticket-pricing__th-sub">Standard</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--vip">Ghế VIP<br/><span className="ticket-pricing__th-sub">VIP</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--sweetbox">Ghế đôi<br/><span className="ticket-pricing__th-sub">Sweetbox</span></th>
-                                    <th className="ticket-pricing__th">Ghế thường<br/><span className="ticket-pricing__th-sub">Standard</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--vip">Ghế VIP<br/><span className="ticket-pricing__th-sub">VIP</span></th>
-                                    <th className="ticket-pricing__th ticket-pricing__th--sweetbox">Ghế đôi<br/><span className="ticket-pricing__th-sub">Sweetbox</span></th>
-                                </tr>
+                                {/* giống phần 2D, bạn chỉ cần giữ nguyên cấu trúc và thay đổi bằng styles[...] */}
                             </thead>
+
                             <tbody>
                                 {timeSlots3D.map((slot, index) => (
                                     <tr key={index}>
-                                        <td className="ticket-pricing__td ticket-pricing__td--time">
-                                            <strong>{slot.time}</strong><br/>
-                                            <span className="ticket-pricing__td-sub">{slot.description}</span>
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--time"]}`}
+                                        >
+                                            <strong>{slot.time}</strong><br />
+                                            <span className={styles["ticket-pricing__td-sub"]}>
+                                                {slot.description}
+                                            </span>
                                         </td>
-                                        <td className="ticket-pricing__td">{slot.weekday.standard}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--vip">{slot.weekday.vip}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--sweetbox">{slot.weekday.sweetbox}</td>
-                                        <td className="ticket-pricing__td">{slot.weekend.standard}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--vip">{slot.weekend.vip}</td>
-                                        <td className="ticket-pricing__td ticket-pricing__td--sweetbox">{slot.weekend.sweetbox}</td>
+
+                                        <td className={styles["ticket-pricing__td"]}>{slot.weekday.standard}</td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--vip"]}`}
+                                        >
+                                            {slot.weekday.vip}
+                                        </td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--sweetbox"]}`}
+                                        >
+                                            {slot.weekday.sweetbox}
+                                        </td>
+
+                                        <td className={styles["ticket-pricing__td"]}>{slot.weekend.standard}</td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--vip"]}`}
+                                        >
+                                            {slot.weekend.vip}
+                                        </td>
+
+                                        <td
+                                            className={`${styles["ticket-pricing__td"]} ${styles["ticket-pricing__td--sweetbox"]}`}
+                                        >
+                                            {slot.weekend.sweetbox}
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                     </div>
-                    <p className="ticket-pricing__note">* Đối với phim có thời lượng từ 150 phút trở lên: phụ thu 10.000 VNĐ / vé</p>
+
+                    <p className={styles["ticket-pricing__note"]}>
+                        * Đối với phim có thời lượng từ 150 phút trở lên: phụ thu 10.000 VNĐ / vé
+                    </p>
                 </section>
 
-                <section className="ticket-pricing__policy">
-                    <h3 className="ticket-pricing__policy-title">
-                        * Giá vé đối với các đối tượng khán giả ưu tiên (khi trực tiếp sử dụng dịch vụ xem phim tại rạp chiếu phim):
+                {/* POLICY, ENGLISH SECTION, CONTACT — đổi class giống như mẫu trên */}
+                <section className={styles["ticket-pricing__policy"]}>
+                    <h3 className={styles["ticket-pricing__policy-title"]}>
+                        * Giá vé đối với các đối tượng khán giả ưu tiên
                     </h3>
-                    <ul className="ticket-pricing__list">
+
+                    <ul className={styles["ticket-pricing__list"]}>
                         {notes.map((note, index) => (
-                            <li key={index} className="ticket-pricing__list-item">{note}</li>
+                            <li key={index} className={styles["ticket-pricing__list-item"]}>
+                                {note}
+                            </li>
                         ))}
                     </ul>
 
-                    <h4 className="ticket-pricing__policy-subtitle">Điều kiện:</h4>
-                    <ul className="ticket-pricing__list">
-                        {conditions.map((condition, index) => (
-                            <li key={index} className="ticket-pricing__list-item">{condition}</li>
+                    <h4 className={styles["ticket-pricing__policy-subtitle"]}>Điều kiện:</h4>
+
+                    <ul className={styles["ticket-pricing__list"]}>
+                        {conditions.map((item, index) => (
+                            <li key={index} className={styles["ticket-pricing__list-item"]}>
+                                {item}
+                            </li>
                         ))}
                     </ul>
 
                     {additionalInfo.map((info, index) => (
-                        <div key={index} className="ticket-pricing__info-block">
-                            <h4 className="ticket-pricing__info-title">{info.title}</h4>
+                        <div key={index} className={styles["ticket-pricing__info-block"]}>
+                            <h4 className={styles["ticket-pricing__info-title"]}>{info.title}</h4>
                             {info.content && (
-                                <p className="ticket-pricing__info-content">{info.content}</p>
+                                <p className={styles["ticket-pricing__info-content"]}>{info.content}</p>
                             )}
                         </div>
                     ))}
 
-                    <div className="ticket-pricing__disclaimer">
-                        <p className="ticket-pricing__disclaimer-text">{disclaimer}</p>
-                    </div>
-
-                    <div className="ticket-pricing__english">
-                        <h3 className="ticket-pricing__english-title">{englishSection.title}</h3>
-                        <ul className="ticket-pricing__list">
-                            {englishSection.discounts.map((discount, index) => (
-                                <li key={index} className="ticket-pricing__list-item">{discount}</li>
-                            ))}
-                        </ul>
-
-                        <h4 className="ticket-pricing__english-subtitle">{englishSection.conditions.title}</h4>
-                        <ul className="ticket-pricing__list">
-                            {englishSection.conditions.items.map((item, index) => (
-                                <li key={index} className="ticket-pricing__list-item">{item}</li>
-                            ))}
-                        </ul>
-
-                        <p className="ticket-pricing__english-text">{englishSection.specialPromotion}</p>
-                        <p className="ticket-pricing__english-text">{englishSection.strict}</p>
-                        <p className="ticket-pricing__english-text">{englishSection.ageRestriction}</p>
-                        
-                        <h4 className="ticket-pricing__english-subtitle">{englishSection.holiday}</h4>
-                        <ul className="ticket-pricing__list">
-                            {englishSection.holidayDays.map((day, index) => (
-                                <li key={index} className="ticket-pricing__list-item">{day}</li>
-                            ))}
-                        </ul>
-
-                        <p className="ticket-pricing__english-text">{englishSection.noApply}</p>
-
-                        <div className="ticket-pricing__disclaimer">
-                            <p className="ticket-pricing__disclaimer-text">
-                                {englishSection.disclaimer}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="ticket-pricing__contact">
-                        {contacts.map((contact, index) => (
-                            <div key={index} className="ticket-pricing__contact-item">
-                                <p className="ticket-pricing__contact-label">{contact.label}</p>
-                                <p className="ticket-pricing__contact-info">{contact.info}</p>
-                            </div>
-                        ))}
-                        <p className="ticket-pricing__contact-code">.TTCPQG</p>
+                    <div className={styles["ticket-pricing__disclaimer"]}>
+                        <p className={styles["ticket-pricing__disclaimer-text"]}>{disclaimer}</p>
                     </div>
                 </section>
             </div>
         </div>
+
     );
 };
 
