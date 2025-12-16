@@ -26,38 +26,52 @@ interface ModalEditShowtimeProps {
 }
 
 export default function ModalEditShowtime({ open, data, onClose, onSuccess }: ModalEditShowtimeProps) {
+  const dispatch = useDispatch<AppDispatch>();
+
   const [movieId, setMovieId] = useState("");
   const [movieName, setMovieName] = useState("");
   const [movies, setMovies] = useState<Movie[]>([]);
   const [suggest, setSuggest] = useState<Movie[]>([]);
   const [focused, setFocused] = useState(false);
+
   const [day, setDay] = useState("");
   const [time, setTime] = useState("");
 
-  const dispatch = useDispatch<AppDispatch>();
+  const [showtimes, setShowtimes] = useState<Showtime[]>([]);
 
-  // fetch movies
+  /* ================= FETCH MOVIES ================= */
   useEffect(() => {
     fetch("http://localhost:8080/movies")
       .then((res) => res.json())
-      .then(setMovies);
+      .then(setMovies)
+      .catch(() => toast.error("Không tải được danh sách phim"));
   }, []);
 
-  // set data ban đầu khi mở modal
+  /* ================= FETCH SHOWTIMES ================= */
   useEffect(() => {
-    if (data && movies.length > 0) {
-      setDay(data.day);
-      setTime(data.time);
-      setMovieId(data.movie_id);
+    if (!open) return;
 
-      const movie = movies.find((m) => m.id === data.movie_id);
-      setMovieName(movie ? movie.title : "");
-    }
+    fetch("http://localhost:8080/showtimes")
+      .then((res) => res.json())
+      .then(setShowtimes)
+      .catch(() => toast.error("Không tải được lịch chiếu"));
+  }, [open]);
+
+  /* ================= SET DATA BAN ĐẦU ================= */
+  useEffect(() => {
+    if (!data || movies.length === 0) return;
+
+    setDay(data.day);
+    setTime(data.time);
+    setMovieId(data.movie_id);
+
+    const movie = movies.find((m) => m.id === data.movie_id);
+    setMovieName(movie ? movie.title : "");
   }, [data, movies]);
 
-  // filter suggest + set movieId
+  /* ================= SUGGEST MOVIE ================= */
   useEffect(() => {
-    const keyword = movieName.toUpperCase();
+    const keyword = movieName.trim().toLowerCase();
 
     if (!keyword) {
       setSuggest([]);
@@ -65,15 +79,16 @@ export default function ModalEditShowtime({ open, data, onClose, onSuccess }: Mo
       return;
     }
 
-    const list = movies.filter((m) => m.title.toUpperCase().includes(keyword));
+    const list = movies.filter((m) => m.title.toLowerCase().includes(keyword));
     setSuggest(list);
 
-    const exact = movies.find((m) => m.title.toUpperCase() === keyword);
+    const exact = movies.find((m) => m.title.toLowerCase() === keyword);
     setMovieId(exact ? exact.id : "");
   }, [movieName, movies]);
 
   if (!open || !data) return null;
 
+  /* ================= SUBMIT ================= */
   const handleSubmit = async () => {
     if (!movieId) {
       toast.warning("Vui lòng nhập đúng tên phim");
@@ -82,6 +97,27 @@ export default function ModalEditShowtime({ open, data, onClose, onSuccess }: Mo
 
     if (!day || !time) {
       toast.warning("Vui lòng nhập đầy đủ thông tin");
+      return;
+    }
+
+    /* ===== CHECK TRÙNG (EDIT) ===== */
+    const isDuplicate = showtimes.some(
+      (st) =>
+        st.id !== data.id && // ❗ khác chính nó
+        st.movie_id === movieId &&
+        st.day === day &&
+        st.time === time
+    );
+
+    if (isDuplicate) {
+      toast.warning("Giờ chiếu đã tồn tại cho phim này trong ngày này");
+      return;
+    }
+
+    /* ===== OPTIONAL: CHẶN GIỜ QUÁ KHỨ ===== */
+    const selectedDateTime = new Date(`${day}T${time}`);
+    if (selectedDateTime < new Date()) {
+      toast.warning("Không thể chọn giờ trong quá khứ");
       return;
     }
 
@@ -99,7 +135,8 @@ export default function ModalEditShowtime({ open, data, onClose, onSuccess }: Mo
       toast.success("Cập nhật lịch chiếu thành công");
       onSuccess();
       onClose();
-    } catch {
+    } catch (err) {
+      console.error(err);
       toast.error("Cập nhật thất bại");
     }
   };
@@ -109,13 +146,13 @@ export default function ModalEditShowtime({ open, data, onClose, onSuccess }: Mo
       <div className={styles.modal}>
         <h3 className={styles.title}>Sửa lịch chiếu</h3>
 
+        {/* ===== MOVIE ===== */}
         <div className={styles.formGroup}>
-          <label>Tên phim: #{movieId}</label>
+          <label>Tên phim {movieId && `#${movieId}`}</label>
           <input
-            type="text"
             value={movieName}
             onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
+            onBlur={() => setTimeout(() => setFocused(false), 150)}
             onChange={(e) => setMovieName(e.target.value)}
           />
 
@@ -138,16 +175,19 @@ export default function ModalEditShowtime({ open, data, onClose, onSuccess }: Mo
           )}
         </div>
 
+        {/* ===== DAY ===== */}
         <div className={styles.formGroup}>
           <label>Ngày chiếu</label>
           <input type="date" value={day} onChange={(e) => setDay(e.target.value)} />
         </div>
 
+        {/* ===== TIME ===== */}
         <div className={styles.formGroup}>
           <label>Giờ chiếu</label>
           <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
         </div>
 
+        {/* ===== ACTION ===== */}
         <div className={styles.actions}>
           <button className={styles.cancelBtn} onClick={onClose}>
             Huỷ

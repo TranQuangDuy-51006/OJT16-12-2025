@@ -42,7 +42,7 @@ export default function ShowtimeManager() {
 
   /* ================= PAGINATION ================= */
   const [page, setPage] = useState(1);
-  const pageSize = 3;
+  const pageSize = 5;
 
   /* ================= FETCH ================= */
   useEffect(() => {
@@ -75,10 +75,8 @@ export default function ShowtimeManager() {
     }
   };
 
-  /* ================= HELPERS ================= */
   const getMovieName = (movieId: string) => movies.find((m) => m.id == movieId)?.title || "Không rõ";
 
-  /* ================= FILTER ================= */
   const filtered = showtime.filter((s) => {
     const matchDate = !selectedDate || s.day === selectedDate;
     const movieName = getMovieName(s.movie_id).toLowerCase();
