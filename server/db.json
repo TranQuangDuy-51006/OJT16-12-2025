@@ -63,37 +63,89 @@
   "movies": [
     {
       "id": 1,
-      "title": "Avengers: Endgame",
-      "description": "Trận chiến cuối cùng với Thanos.",
-      "author": "Marvel Studios",
-      "image": "/images/movies/endgame.jpg",
-      "trailer": "https://youtu.be/TcMBFSGVi1c",
+      "title": "CƯỜI XUYÊN BIÊN GIỚI",
+      "description": null,
+      "author": null,
+      "image": "https://res.cloudinary.com/diprwc5iy/image/upload/v1765361311/cuoixuyenbiengioi_eed8av.png",
+      "trailer": null,
       "type": "2D",
       "duration": 180,
-      "release_date": "2019-04-26",
-      "created_at": "2024-01-10",
-      "updated_at": "2024-01-10",
-      "genre_name": "Hành động"
+      "release_date": "2025-03-01",
+      "created_at": "2025-02-01",
+      "updated_at": "2025-12-13T19:34:46.486Z",
+      "genre_id": 7
+    },
+    {
+      "id": 2,
+      "title": "ĐÔI BẠN HỌC YÊU",
+      "description": null,
+      "author": "Bố Thắng",
+      "image": "https://res.cloudinary.com/diprwc5iy/image/upload/v1765361311/doibanhocyeu_iwl4oy.png",
+      "trailer": null,
+      "type": "2D",
+      "duration": 150,
+      "release_date": "2025-03-08",
+      "created_at": "2025-02-08",
+      "updated_at": "2025-12-13T19:42:55.478Z",
+      "genre_id": 14
+    },
+    {
+      "id": 3,
+      "title": "HỌC VIỆN ANH HÙNG",
+      "description": null,
+      "author": null,
+      "image": "https://res.cloudinary.com/diprwc5iy/image/upload/v1765361311/hocvienanhhung_szm2qq.png",
+      "trailer": null,
+      "type": "2D",
+      "duration": 90,
+      "release_date": "2025-03-15",
+      "created_at": "2025-02-15",
+      "updated_at": "2025-12-14T04:24:02.922Z",
+      "genre_id": 12
+    },
+    {
+      "id": 4,
+      "title": "TÂY DU KÝ",
+      "description": null,
+      "author": null,
+      "image": "https://res.cloudinary.com/diprwc5iy/image/upload/v1765361311/cuoixuyenbiengioi_eed8av.png",
+      "trailer": null,
+      "type": "2D",
+      "duration": 180,
+      "release_date": "2025-03-01",
+      "created_at": "2025-02-01",
+      "updated_at": "2025-12-13T19:34:46.486Z",
+      "genre_id": 7
     }
   ],
   "showtimes": [
     {
       "id": 1,
+      "movie_id": 2,
+      "day": "2025-12-27",
+      "time": "03:15",
+      "created_at": "2025-12-15"
+    },
+    {
+      "id": 2,
       "movie_id": 1,
-      "date": [
-        {
-          "day": "2025-10-2",
-          "hours": ["11:30", "13:00", "15:00"]
-        },
-        {
-          "day": "2025-10-3",
-          "hours": ["8:30", "11:00", "17:00"]
-        }
-      ],
-      "start_time": "2024-01-15T18:30:00",
-      "end_time": "2024-01-15T21:30:00",
-      "created_at": "2024-01-10",
-      "updated_at": "2024-01-10"
+      "day": "2025-12-24",
+      "time": "13:36",
+      "created_at": "2025-12-15"
+    },
+    {
+      "movie_id": 2,
+      "day": "2025-12-05",
+      "time": "00:36",
+      "created_at": "2025-12-15",
+      "id": 3
+    },
+    {
+      "movie_id": 1,
+      "day": "2025-12-06",
+      "time": "01:12",
+      "created_at": "2025-12-15",
+      "id": 4
     }
   ],
   "genres": [
@@ -157,18 +209,6 @@
           ]
         }
       ]
-    }
-  ],
-  "showtimes": [
-    {
-      "id": 1,
-      "movie_id": 1,
-      "theater_id": 1,
-      "screen_id": 1,
-      "start_time": "2024-01-15T18:30:00",
-      "end_time": "2024-01-15T21:30:00",
-      "created_at": "2024-01-10",
-      "updated_at": "2024-01-10"
     }
   ],
   "bookings": [

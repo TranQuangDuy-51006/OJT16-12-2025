@@ -14,7 +14,7 @@ import Dashboard from "../pages/Admin/Dashboard";
 import FestivalManager from "../pages/Admin/FestivalManager";
 import MovieManager from "../pages/Admin/MovieManager";
 import NewsManager from "../pages/Admin/NewsManager";
-import ShowtimeManager from "../pages/Admin/ShowtimeManager";
+import ShowtimeManager from "../pages/Admin/ShowtimeManager/ShowtimeManager";
 import TicketPriceManager from "../pages/Admin/TicketPriceManager";
 import UserManager from "../pages/Admin/UserManager";
 import MovieDetail from "../pages/MovieDetail/MovieDetail";
@@ -23,70 +23,66 @@ import PaymentSuccess from "../pages/MovieDetail/Payment/PaymentSuccess/PaymentS
 // import HomePage from "../pages/Home/HomePage";
 
 export const router = createBrowserRouter([
-    {
-        path: "/",
-        element: <HomeScreent></HomeScreent>,
-        children: [
-            {
-                index: true,
-                // element: <HomePage></HomePage>,
-                // element: <Payment/>
-                // element: <PaymentSuccess/>
-                element: <MovieDetail/>
-            },
-            {   
-                path: "payment",
-                element: <Payment/>
-            },
-            {
-                path: "pricing",     
-                element: <TicketPricing />
-            },
-            {
-                path: "promotion",
-                element: <PromotionsPage/>
-            },
-            {
-                path: "festival",
-                element: <Festival/>
-            },
-            {
-                path: "festivalDetail/:id",
-                element: <FestivalDetails/>
-            },
-            {
-                path: "newpage",
-                element: <NewsPage/>
-            },
-            
-            {
-                path: "news/:id",   
-                element: <InforPage />
-            },
-            {
-                path: "calendar",
-                element: <Calendar/>
-            },
-            
-        ]
+  {
+    path: "/",
+    element: <HomeScreent></HomeScreent>,
+    children: [
+      {
+        index: true,
+        // element: <HomePage></HomePage>,
+        // element: <Payment/>
+        // element: <PaymentSuccess/>
+        element: <MovieDetail />,
+      },
+      {
+        path: "payment",
+        element: <Payment />,
+      },
+      {
+        path: "pricing",
+        element: <TicketPricing />,
+      },
+      {
+        path: "promotion",
+        element: <PromotionsPage />,
+      },
+      {
+        path: "festival",
+        element: <Festival />,
+      },
+      {
+        path: "festivalDetail/:id",
+        element: <FestivalDetails />,
+      },
+      {
+        path: "newpage",
+        element: <NewsPage />,
+      },
 
-    },
-    
-    {
-        path: "/admin",
-        element: <AdminLayout />,
-        children: [
-            { index: true, element: <Dashboard /> },
-            { path: "dashboard", element: <Dashboard /> },
-            { path: "movies", element: <MovieManager /> },
-            { path: "users", element: <UserManager /> },
-            { path: "showtimes", element: <ShowtimeManager /> },
-            { path: "bookings", element: <BookingManager /> },
-            { path: "prices", element: <TicketPriceManager /> },
-            { path: "news", element: <NewsManager /> },
-            { path: "festival", element: <FestivalManager /> }
-        ]
-    }
+      {
+        path: "news/:id",
+        element: <InforPage />,
+      },
+      {
+        path: "calendar",
+        element: <Calendar />,
+      },
+    ],
+  },
 
-
-])
+  {
+    path: "/admin",
+    element: <AdminLayout />,
+    children: [
+      { index: true, element: <Dashboard /> },
+      { path: "dashboard", element: <Dashboard /> },
+      { path: "movies", element: <MovieManager /> },
+      { path: "users", element: <UserManager /> },
+      { path: "showtimes", element: <ShowtimeManager /> },
+      { path: "bookings", element: <BookingManager /> },
+      { path: "prices", element: <TicketPriceManager /> },
+      { path: "news", element: <NewsManager /> },
+      { path: "festival", element: <FestivalManager /> },
+    ],
+  },
+]);
